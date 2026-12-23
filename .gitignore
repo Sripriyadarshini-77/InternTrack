@@ -1,0 +1,17 @@
+# Environment & local secrets (never commit!)
+.env
+.env.local
+.env.*.local
+config.local.js
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log

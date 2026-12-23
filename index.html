@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InternTrack is a responsive student internship discovery platform and personal application tracker built with HTML5, CSS3, and Vanilla JavaScript." />
+  <title>InternTrack — Discover Your Next Internship Opportunity</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="InternTrack Home">
+        <img src="assets/logo.svg" alt="" width="36" height="36" class="brand-logo" />
+        <span class="brand-name">Intern<span>Track</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-nav="home">Home</a></li>
+          <li><a href="#internships" class="nav-link" data-nav="internships">Find Internships</a></li>
+          <li>
+            <a href="#saved" class="nav-link" data-nav="saved">
+              Saved Internships
+              <span class="nav-badge" id="nav-saved-count" aria-label="Saved count">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#applications" class="nav-link" data-nav="applications">
+              My Applications
+              <span class="nav-badge" id="nav-apps-count" aria-label="Applications count">0</span>
+            </a>
+          </li>
+          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn notif-btn"
+          id="open-notifications-btn"
+          aria-label="Notifications"
+          title="Notifications"
+        >
+          <span data-icon="bell"></span>
+          <span class="nav-badge notif-badge" id="nav-notif-count" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm auth-nav-btn"
+          id="open-auth-btn"
+          aria-label="Sign In"
+        >
+          <span id="auth-btn-label">Sign In</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn profile-btn"
+          id="open-profile-btn"
+          data-nav="profile"
+          aria-label="Student Profile"
+          title="Student Profile"
+        >
+          <span data-icon="user"></span>
+          <span class="profile-btn-label" id="header-profile-label">Profile</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="Switch to dark mode"
+          title="Toggle dark mode"
+        >
+          <span id="theme-toggle-icon" data-icon="moon"></span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span id="mobile-menu-icon" data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="app-view active" aria-labelledby="hero-heading">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span data-icon="sparkles"></span>
+              <span>Career Discovery Platform for Students &amp; Freshers</span>
+            </div>
+            <h1 id="hero-heading">Discover Your Next Internship Opportunity</h1>
+            <p class="hero-subtitle">
+              Find internships that match your skills, interests and career goals.
+            </p>
+
+            <form class="hero-search-form" id="hero-search-form" role="search" novalidate>
+              <div class="hero-search-input-wrap">
+                <span class="input-icon" data-icon="search"></span>
+                <label for="hero-search-input" class="sr-only">Search internships by title, company, skill, or domain</label>
+                <input
+                  type="search"
+                  id="hero-search-input"
+                  name="q"
+                  placeholder="Search title, skill (e.g. Python, SQL, Figma) or domain..."
+                  autocomplete="off"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-outline" id="hero-browse-btn" data-nav="internships">
+                <span data-icon="compass"></span>
+                <span>Browse Internships</span>
+              </button>
+              <button type="button" class="btn btn-ghost" data-nav="profile">
+                <span data-icon="user-check"></span>
+                <span>Set Up Student Profile</span>
+              </button>
+            </div>
+
+            <dl class="hero-stats" aria-label="Portal overview statistics">
+              <div class="hero-stat-item">
+                <dt>Internships</dt>
+                <dd id="hero-total-count">0</dd>
+              </div>
+              <div class="hero-stat-item">
+                <dt>Career Domains</dt>
+                <dd id="hero-domain-count">0</dd>
+              </div>
+              <div class="hero-stat-item">
+                <dt>Remote Options</dt>
+                <dd id="hero-remote-count">0</dd>
+              </div>
+              <div class="hero-stat-item">
+                <dt>Paid Roles</dt>
+                <dd id="hero-paid-count">0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="assets/hero-illustration.svg"
+              alt="Preview illustration showing internship listing cards and an application progress tracker"
+              width="460"
+              height="360"
+              class="hero-illustration"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Student-Friendly Info Section -->
+      <div class="section section-muted">
+        <div class="container">
+          <div class="section-header">
+            <h2>Built for College Students &amp; Freshers</h2>
+            <p>Everything you need to explore roles, compare stipends, and organize your internship search in one clean workspace.</p>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <div class="info-icon"><span data-icon="filter"></span></div>
+              <h3>Combined Filtering</h3>
+              <p>Filter simultaneously by domain, city, work mode, compensation, stipend range, and duration without losing context.</p>
+            </article>
+            <article class="info-card">
+              <div class="info-icon"><span data-icon="bookmark"></span></div>
+              <h3>Save &amp; Shortlist</h3>
+              <p>Bookmark promising roles to compare responsibilities, eligibility, and deadlines side by side whenever you return.</p>
+            </article>
+            <article class="info-card">
+              <div class="info-icon"><span data-icon="clipboard-list"></span></div>
+              <h3>Personal Status Tracker</h3>
+              <p>Record application dates and update stages from Applied to Selected locally in your browser — no account required.</p>
+            </article>
+            <article class="info-card">
+              <div class="info-icon"><span data-icon="shield-check"></span></div>
+              <h3>Privacy-First Storage</h3>
+              <p>Your profile, saved list, and tracking notes stay strictly inside your browser's LocalStorage with zero third-party tracking.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Internships -->
+      <div class="section" id="recommended-section">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2>Recommended for You</h2>
+              <p id="recommended-subtitle">Based on popular student domains. Update your profile for tailored matches.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="profile">
+              <span data-icon="sliders"></span>
+              <span>Customize Profile</span>
+            </button>
+          </div>
+          <div class="cards-grid" id="recommended-grid"></div>
+        </div>
+      </div>
+
+      <!-- Browse by Domain -->
+      <div class="section section-muted">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2>Explore by Domain</h2>
+              <p>Select any domain to jump directly into filtered internship listings.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="internships">
+              <span>View All Listings</span>
+              <span data-icon="arrow-right"></span>
+            </button>
+          </div>
+          <div class="domain-grid" id="domain-grid"></div>
+        </div>
+      </div>
+
+      <!-- Recently Viewed -->
+      <div class="section" id="recently-viewed-section" hidden>
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2>Recently Viewed Internships</h2>
+              <p>Quickly revisit listings you recently inspected.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-recent-btn">Clear History</button>
+          </div>
+          <div class="cards-grid" id="recently-viewed-grid"></div>
+        </div>
+      </div>
+
+      <!-- Internship Statistics -->
+      <div class="section section-alt-border">
+        <div class="container">
+          <div class="section-header">
+            <h2>Platform Statistics</h2>
+            <p>A live snapshot across available internship opportunities, work modes, and stipend coverage.</p>
+          </div>
+          <div class="stats-dashboard" id="stats-dashboard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIND INTERNSHIPS VIEW ==================== -->
+    <section id="view-internships" class="app-view" aria-labelledby="internships-heading">
+      <div class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1 id="internships-heading">Find Internships</h1>
+            <p>Search and filter across internship opportunities built for college students and freshers.</p>
+          </div>
+          <div class="page-search-box">
+            <span class="input-icon" data-icon="search"></span>
+            <label for="listing-search-input" class="sr-only">Search internships</label>
+            <input
+              type="search"
+              id="listing-search-input"
+              placeholder="Search title, company, skill, or domain..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="container listings-layout">
+        <!-- Filter Sidebar / Drawer -->
+        <aside class="filters-panel" id="filters-panel" aria-label="Internship filters">
+          <div class="filters-panel-header">
+            <h2><span data-icon="filter"></span> Filters</h2>
+            <div class="filters-header-actions">
+              <button type="button" class="link-btn" id="clear-filters-btn">Clear All</button>
+              <button type="button" class="icon-btn mobile-only" id="close-filters-btn" aria-label="Close filters">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-domain" class="filter-label">Domain</label>
+            <select id="filter-domain" class="form-control">
+              <option value="">All Domains</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-location" class="filter-label">Location</label>
+            <select id="filter-location" class="form-control">
+              <option value="">All Locations</option>
+            </select>
+          </div>
+
+          <fieldset class="filter-group">
+            <legend class="filter-label">Work Mode</legend>
+            <label class="checkbox-row">
+              <input type="checkbox" name="workMode" value="Remote" />
+              <span>Remote</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="workMode" value="Hybrid" />
+              <span>Hybrid</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="workMode" value="On-site" />
+              <span>On-site</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="filter-label">Compensation</legend>
+            <label class="checkbox-row">
+              <input type="checkbox" name="compensation" value="paid" />
+              <span>Paid Internships</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="compensation" value="unpaid" />
+              <span>Unpaid Internships</span>
+            </label>
+          </fieldset>
+
+          <div class="filter-group">
+            <label for="filter-stipend" class="filter-label">Monthly Stipend Range</label>
+            <select id="filter-stipend" class="form-control">
+              <option value="all">All Stipend Ranges</option>
+              <option value="unpaid">Unpaid (₹0)</option>
+              <option value="1-10000">₹1 – ₹10,000 / mo</option>
+              <option value="10001-20000">₹10,001 – ₹20,000 / mo</option>
+              <option value="20001+">₹20,001+ / mo</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-duration" class="filter-label">Duration</label>
+            <select id="filter-duration" class="form-control">
+              <option value="">All Durations</option>
+              <option value="2">2 Months</option>
+              <option value="3">3 Months</option>
+              <option value="4">4 Months</option>
+              <option value="6">6 Months</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block mobile-only" id="apply-mobile-filters-btn">
+            Show Matching Results
+          </button>
+        </aside>
+
+        <div class="drawer-backdrop" id="filters-backdrop" hidden></div>
+
+        <!-- Results Area -->
+        <div class="listings-main">
+          <div class="results-toolbar">
+            <div class="results-toolbar-left">
+              <button type="button" class="btn btn-outline btn-sm mobile-only" id="open-filters-btn">
+                <span data-icon="sliders"></span>
+                <span>Filters</span>
+                <span class="filter-count-pill" id="mobile-filter-count" hidden>0</span>
+              </button>
+              <p class="results-count" id="results-count" aria-live="polite">Loading internships...</p>
+            </div>
+
+            <div class="sort-control">
+              <label for="sort-select">Sort by:</label>
+              <select id="sort-select" class="form-control form-control-sm">
+                <option value="latest">Latest Posted</option>
+                <option value="stipend-desc">Highest Stipend</option>
+                <option value="title-asc">Alphabetical (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filters-bar" id="active-filters-bar" hidden></div>
+
+          <!-- Loading Skeleton -->
+          <div class="cards-grid" id="listings-loading" hidden aria-label="Loading internships">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <!-- Cards Grid -->
+          <div class="cards-grid" id="listings-grid"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="listings-empty" hidden>
+            <div class="empty-state-icon"><span data-icon="search-x"></span></div>
+            <h3>No internships match your filters</h3>
+            <p>Try widening your stipend range, selecting another domain, or clearing active search terms.</p>
+            <button type="button" class="btn btn-primary" id="empty-reset-btn">Clear All Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SAVED INTERNSHIPS VIEW ==================== -->
+    <section id="view-saved" class="app-view" aria-labelledby="saved-heading">
+      <div class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1 id="saved-heading">Saved Internships</h1>
+            <p>Your bookmarked opportunities stored safely in this browser.</p>
+          </div>
+          <div class="page-header-actions">
+            <span class="pill-metric" id="saved-summary-pill">0 Saved</span>
+            <button type="button" class="btn btn-outline btn-sm" id="clear-saved-btn" hidden>
+              <span data-icon="trash"></span>
+              <span>Clear All</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-compact">
+        <div class="cards-grid" id="saved-grid"></div>
+        <div class="empty-state" id="saved-empty" hidden>
+          <div class="empty-state-icon"><span data-icon="bookmark"></span></div>
+          <h3>No saved internships yet</h3>
+          <p>Bookmark internships you want to compare later. Saved roles persist automatically using LocalStorage.</p>
+          <button type="button" class="btn btn-primary" data-nav="internships">Browse Internships</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY APPLICATIONS VIEW ==================== -->
+    <section id="view-applications" class="app-view" aria-labelledby="applications-heading">
+      <div class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1 id="applications-heading">My Applications</h1>
+            <p>Organize your personal application timeline and monitor each role's status.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-nav="internships">
+            <span data-icon="plus"></span>
+            <span>Track Another Role</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container section-compact">
+        <div class="callout-info" role="note">
+          <span class="callout-icon" data-icon="info"></span>
+          <div>
+            <strong>Personal Tracking Feature Only</strong>
+            <p>This tracker records your progress locally in browser LocalStorage. It does <strong>not</strong> connect to external employers or submit real job applications.</p>
+          </div>
+        </div>
+
+        <div class="app-stats-row" id="app-stats-row"></div>
+
+        <div class="status-filter-bar" id="app-status-filters" role="group" aria-label="Filter applications by status"></div>
+
+        <div class="applications-list" id="applications-list"></div>
+
+        <div class="empty-state" id="applications-empty" hidden>
+          <div class="empty-state-icon"><span data-icon="clipboard-list"></span></div>
+          <h3 id="applications-empty-title">No applications tracked yet</h3>
+          <p id="applications-empty-text">Open any internship listing and click "Apply Now" to add it to your personal tracker with today's date.</p>
+          <button type="button" class="btn btn-primary" data-nav="internships">Find Internships</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT PROFILE VIEW ==================== -->
+    <section id="view-profile" class="app-view" aria-labelledby="profile-heading">
+      <div class="page-header">
+        <div class="container page-header-inner">
+          <div>
+            <h1 id="profile-heading">Student Profile</h1>
+            <p>Keep your skills and preferences updated to receive personalized internship recommendations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-compact profile-layout">
+        <form class="surface-card profile-form" id="profile-form" novalidate>
+          <div class="card-title-row">
+            <h2>Academic &amp; Preference Details</h2>
+            <span class="demo-tag">Stored Locally</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="profile-name">Full Name <span class="required">*</span></label>
+              <input type="text" id="profile-name" class="form-control" maxlength="80" placeholder="e.g. Ananya Sharma" required />
+              <span class="field-error" id="error-profile-name"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="profile-email" class="form-control" maxlength="120" placeholder="e.g. ananya@college.edu" required />
+              <span class="field-error" id="error-profile-email"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-college">College / University</label>
+              <input type="text" id="profile-college" class="form-control" maxlength="120" placeholder="e.g. National Institute of Engineering" />
+              <span class="field-error" id="error-profile-college"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-phone">Phone Number</label>
+              <input type="tel" id="profile-phone" class="form-control" maxlength="25" placeholder="e.g. +91 9876543210" />
+              <span class="field-error" id="error-profile-phone"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-degree">Degree / Program</label>
+              <input type="text" id="profile-degree" class="form-control" maxlength="80" placeholder="e.g. B.Tech Computer Science" />
+              <span class="field-error" id="error-profile-degree"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-department">Department</label>
+              <input type="text" id="profile-department" class="form-control" maxlength="100" placeholder="e.g. Computer Science & Engineering" />
+              <span class="field-error" id="error-profile-department"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-year">Graduation Year</label>
+              <input type="number" id="profile-year" class="form-control" min="2020" max="2035" placeholder="e.g. 2027" />
+              <span class="field-error" id="error-profile-year"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="profile-location">Preferred Location</label>
+              <select id="profile-location" class="form-control">
+                <option value="">Any Location</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="profile-domain">Preferred Domain</label>
+            <select id="profile-domain" class="form-control">
+              <option value="">No Preference</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="profile-skills">Skills <span class="hint">(comma-separated)</span></label>
+            <input
+              type="text"
+              id="profile-skills"
+              class="form-control"
+              maxlength="240"
+              placeholder="e.g. Python, SQL, HTML5, Figma, Git"
+            />
+            <div class="skill-chips preview-chips" id="profile-skills-preview" aria-live="polite"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span data-icon="save"></span>
+              <span>Save Profile</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="reset-profile-btn">Reset Profile</button>
+          </div>
+        </form>
+
+        <aside class="surface-card profile-aside">
+          <div class="profile-avatar" id="profile-avatar-initials">ST</div>
+          <h3 id="profile-preview-name">Student Profile</h3>
+          <p class="muted-text" id="profile-preview-meta">Add your degree and preferred domain to unlock better recommendations.</p>
+
+          <hr class="divider" />
+
+          <div class="aside-info-block">
+            <div class="completion-header">
+              <h4>Profile Completion</h4>
+              <span id="profile-completion-pct">0%</span>
+            </div>
+            <div class="stats-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="profile-completion-track">
+              <div class="stats-bar-fill" id="profile-completion-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="aside-info-block">
+            <h4>Account &amp; Sync</h4>
+            <p id="backend-status-text">Using browser LocalStorage. Connect Supabase in <code>config.js</code> for cloud sync and authentication.</p>
+            <button type="button" class="btn btn-outline btn-sm btn-block" id="migrate-local-btn" style="margin-top: 10px;" hidden>
+              Migrate Local Data to Account
+            </button>
+          </div>
+
+          <div class="aside-info-block">
+            <h4>How Recommendations Work</h4>
+            <p>InternTrack scores each listing using your <strong>Preferred Domain</strong>, matching <strong>Skills</strong>, and <strong>Preferred Location</strong> — all computed locally in your browser.</p>
+          </div>
+
+          <div class="aside-info-block">
+            <h4>Your Local Data</h4>
+            <ul class="plain-check-list">
+              <li><span data-icon="check"></span> Stored only in LocalStorage</li>
+              <li><span data-icon="check"></span> Never uploaded to any server</li>
+              <li><span data-icon="check"></span> Resettable anytime</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <section id="view-about" class="app-view" aria-labelledby="about-heading">
+      <div class="page-header">
+        <div class="container">
+          <h1 id="about-heading">About InternTrack</h1>
+          <p>A student-first internship discovery and tracking application built for clarity, speed, and usability.</p>
+        </div>
+      </div>
+
+      <div class="container section-compact">
+        <div class="about-grid">
+          <div class="surface-card">
+            <h2>Our Purpose</h2>
+            <p>InternTrack helps college students and freshers practice discovering opportunities based on their technical skills, preferred career domain, city, stipend expectations, and work mode.</p>
+            <p>Designed with a clean modern job-portal experience, InternTrack keeps everything distraction-free: no cluttered popups, no mandatory sign-ups, and instant client-side filtering.</p>
+            <div class="callout-info compact-callout">
+              <span class="callout-icon" data-icon="info"></span>
+              <div>
+                <strong>Disclaimer</strong>
+                <p>Listings displayed on InternTrack are sample opportunities for demonstration purposes and do not represent verified employer openings.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h2>Key Platform Capabilities</h2>
+            <ul class="feature-bullet-list">
+              <li><span data-icon="check-circle"></span><div><strong>Multi-Domain Catalog:</strong> 30 sample roles covering 10 engineering, data, design, and marketing domains.</div></li>
+              <li><span data-icon="check-circle"></span><div><strong>Combined Search &amp; Filters:</strong> Instant filtering across domain, location, work mode, compensation, stipend, and duration.</div></li>
+              <li><span data-icon="check-circle"></span><div><strong>Bookmarking &amp; History:</strong> Persistent saved list and recently viewed log powered by LocalStorage.</div></li>
+              <li><span data-icon="check-circle"></span><div><strong>Application Tracker:</strong> Manage personal stages from Applied through Selected or Rejected with notes.</div></li>
+              <li><span data-icon="check-circle"></span><div><strong>Accessible &amp; Responsive:</strong> Mobile-first layout, keyboard-friendly modals, form validation, and solid-color dark mode.</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="surface-card tech-strip-card">
+          <h3>Technology Stack</h3>
+          <div class="tech-pills">
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+            <span class="tech-pill">Vanilla JavaScript</span>
+            <span class="tech-pill">LocalStorage API</span>
+            <span class="tech-pill">Poppins Typography</span>
+            <span class="tech-pill">GitHub Pages Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <section id="view-contact" class="app-view" aria-labelledby="contact-heading">
+      <div class="page-header">
+        <div class="container">
+          <h1 id="contact-heading">Contact InternTrack</h1>
+          <p>Questions, suggestions, or feedback about this web application.</p>
+        </div>
+      </div>
+
+      <div class="container section-compact contact-layout">
+        <div class="surface-card contact-info-card">
+          <h2>Get in Touch</h2>
+          <p>Have an idea to improve filtering, accessibility, or domain coverage? Test out the validated contact form right next to this panel.</p>
+
+          <div class="contact-detail-item">
+            <div class="info-icon"><span data-icon="mail"></span></div>
+            <div>
+              <strong>Email</strong>
+              <p>hello@interntrack.example</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="info-icon"><span data-icon="map-pin"></span></div>
+            <div>
+              <strong>Project Scope</strong>
+              <p>Client-Side Web Application (Static / GitHub Pages)</p>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="info-icon"><span data-icon="clock"></span></div>
+            <div>
+              <strong>Backend Status</strong>
+              <p>No backend connected — messages stay strictly local</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="surface-card contact-form" id="contact-form" novalidate>
+          <div class="callout-warning" role="note">
+            <span class="callout-icon" data-icon="alert-circle"></span>
+            <p><strong>No Backend Connected:</strong> This form validates your input on the client side only. Messages are <strong>not actually sent</strong> or stored on any server.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-name">Your Name <span class="required">*</span></label>
+            <input type="text" id="contact-name" class="form-control" maxlength="80" placeholder="Enter your full name" required />
+            <span class="field-error" id="error-contact-name"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="contact-email" class="form-control" maxlength="120" placeholder="you@example.com" required />
+            <span class="field-error" id="error-contact-email"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">Subject <span class="required">*</span></label>
+            <input type="text" id="contact-subject" class="form-control" maxlength="150" placeholder="e.g. Internship listing feedback" required />
+            <span class="field-error" id="error-contact-subject"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message <span class="required">*</span></label>
+            <textarea id="contact-message" class="form-control" rows="5" maxlength="1000" placeholder="Write your message (minimum 10 characters)..." required></textarea>
+            <span class="field-error" id="error-contact-message"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span data-icon="send"></span>
+            <span>Validate &amp; Submit Message</span>
+          </button>
+
+          <div class="contact-feedback" id="contact-feedback" hidden role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand footer-brand" data-nav="home">
+          <img src="assets/logo.svg" alt="" width="34" height="34" class="brand-logo" />
+          <span class="brand-name">Intern<span>Track</span></span>
+        </a>
+        <p>Helping college students and freshers explore internship roles, shortlist favorites, and track applications cleanly.</p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#internships" data-nav="internships">Find Internships</a></li>
+          <li><a href="#saved" data-nav="saved">Saved Internships</a></li>
+          <li><a href="#applications" data-nav="applications">My Applications</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#profile" data-nav="profile">Student Profile</a></li>
+          <li><a href="#about" data-nav="about">About InternTrack</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Disclaimer</h4>
+        <p class="footer-disclaimer">
+          InternTrack is a student internship discovery platform. Listings displayed are sample opportunities for demonstration purposes.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> InternTrack. Built for student career discovery and personal application tracking.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERNSHIP DETAILS MODAL ==================== -->
+  <div
+    class="modal-overlay"
+    id="details-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div class="company-badge modal-logo" id="modal-logo">IT</div>
+          <div>
+            <div class="modal-title-row">
+              <h2 id="modal-title">Internship Title</h2>
+            </div>
+            <p class="modal-company" id="modal-company">Company Name</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close internship details">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated securely via script.js -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modal-save-btn">
+          <span data-icon="bookmark"></span>
+          <span>Save Internship</span>
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Close</button>
+          <button type="button" class="btn btn-primary" id="modal-apply-btn">
+            <span data-icon="check-circle"></span>
+            <span>Apply Now</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div
+    class="modal-overlay"
+    id="confirm-modal"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-text"
+    hidden
+  >
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+        <button type="button" class="icon-btn" id="confirm-close-btn" aria-label="Close dialog">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-text">Are you sure you want to continue?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTHENTICATION MODAL ==================== -->
+  <div
+    class="modal-overlay"
+    id="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="auth-modal-title">Sign In to InternTrack</h2>
+          <p class="modal-company" id="auth-modal-subtitle">Sync saved internships, applications, and profile securely.</p>
+        </div>
+        <button type="button" class="icon-btn" id="auth-close-btn" aria-label="Close authentication modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="callout-warning" id="auth-config-warning" hidden role="alert">
+          <span class="callout-icon" data-icon="alert-circle"></span>
+          <p id="auth-config-warning-text">Supabase is not configured yet. Add your project URL and publishable/anon key in config.js.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Log In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Register</button>
+          <button type="button" class="auth-tab" data-auth-tab="forgot" role="tab" aria-selected="false">Forgot Password</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="auth-login-form" class="auth-form" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="login-email" class="form-control" autocomplete="email" placeholder="you@college.edu" required />
+            <span class="field-error" id="error-login-email"></span>
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password <span class="required">*</span></label>
+            <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required />
+            <span class="field-error" id="error-login-password"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Log In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="auth-signup-form" class="auth-form" novalidate hidden>
+          <div class="form-field">
+            <label for="signup-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="signup-name" class="form-control" maxlength="100" autocomplete="name" placeholder="e.g. Ananya Sharma" required />
+            <span class="field-error" id="error-signup-name"></span>
+          </div>
+          <div class="form-field">
+            <label for="signup-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="signup-email" class="form-control" autocomplete="email" placeholder="you@college.edu" required />
+            <span class="field-error" id="error-signup-email"></span>
+          </div>
+          <div class="form-field">
+            <label for="signup-password">Password <span class="required">*</span></label>
+            <input type="password" id="signup-password" class="form-control" autocomplete="new-password" placeholder="Min 8 chars, letter + number" required />
+            <span class="field-error" id="error-signup-password"></span>
+          </div>
+          <div class="form-field">
+            <label for="signup-confirm">Confirm Password <span class="required">*</span></label>
+            <input type="password" id="signup-confirm" class="form-control" autocomplete="new-password" placeholder="Re-enter password" required />
+            <span class="field-error" id="error-signup-confirm"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="signup-submit-btn">Create Account</button>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="auth-forgot-form" class="auth-form" novalidate hidden>
+          <div class="form-field">
+            <label for="forgot-email">Account Email <span class="required">*</span></label>
+            <input type="email" id="forgot-email" class="form-control" autocomplete="email" placeholder="you@college.edu" required />
+            <span class="field-error" id="error-forgot-email"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="forgot-submit-btn">Send Reset Link</button>
+        </form>
+
+        <!-- Signed-in Account View -->
+        <div id="auth-account-panel" hidden>
+          <p class="muted-text">Signed in as <strong id="auth-user-email"></strong></p>
+          <div class="form-actions" style="margin-top: 18px;">
+            <button type="button" class="btn btn-outline btn-sm" id="auth-migrate-btn">Migrate Local Data</button>
+            <button type="button" class="btn btn-danger btn-sm" id="auth-logout-btn">Log Out</button>
+          </div>
+        </div>
+
+        <div class="auth-feedback" id="auth-feedback" hidden role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATIONS MODAL ==================== -->
+  <div
+    class="modal-overlay"
+    id="notifications-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="notifications-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="notifications-modal-title">Notifications</h2>
+          <p class="modal-company" id="notifications-subtitle">Application updates and system alerts</p>
+        </div>
+        <button type="button" class="icon-btn" id="notifications-close-btn" aria-label="Close notifications">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="notifications-list">
+        <!-- Populated securely via script.js -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="mark-all-read-btn">Mark All Read</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="notifications-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Supabase SDK v2 (public client) & InternTrack modules -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-service.js"></script>
+  <script src="js/db-service.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="js/app-backend-bridge.js"></script>
+</body>
+</html>
